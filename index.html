@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Aya ❤️</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #ffcccc, #ff99aa);
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: fadeIn 0.8s ease;
+        }
+
+        h1, h2 {
+            color: #d63384;
+        }
+
+        button {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        button:hover {
+            background: #ff1493;
+            transform: scale(1.05);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .message {
+            font-size: 18px;
+            margin-top: 20px;
+        }
+
+        .hearts {
+            font-size: 50px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 🎵 BACKGROUND MUSIC -->
+    <audio id="bgMusic" loop>
+        <source src="taswirtk.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+
+        <!-- PAGE 1 -->
+        <div id="page1">
+            <h1>❤️ A Special Quiz For You ❤️</h1>
+            <h2>Is your name Aya Zentai?</h2>
+            <button onclick="nextPage('page2')">Yes</button>
+            <button onclick="nextPage('page2')">Yes</button>
+            <p class="message">🔊 Please turn on your sound</p>
+        </div>
+
+        <!-- PAGE 2 -->
+        <div id="page2" class="hidden">
+            <h2>Do you love Abdio?</h2>
+            <button onclick="nextPage('page3')">Yes</button>
+            <button onclick="nextPage('page3')">So yes</button>
+        </div>
+
+        <!-- PAGE 3 -->
+        <div id="page3" class="hidden">
+            <h2>Do you see yourself as a wife for him?</h2>
+            <button onclick="nextPage('win')">Yes ofc</button>
+            <button onclick="nextPage('lose')">Well we will see</button>
+        </div>
+
+        <!-- LOSE PAGE -->
+        <div id="lose" class="hidden">
+            <h2>Well you lose alhhhmmmmaaarrrraaaaa 😢</h2>
+            <p class="message">Try again 😏</p>
+            <button onclick="restart()">Restart</button>
+        </div>
+
+        <!-- WIN PAGE -->
+        <div id="win" class="hidden">
+            <h2>Well you win 🎉</h2>
+            <p class="message">
+                This boy kaybghik ❤️  
+                and wants to spend the rest of his life with you  
+                so do not disappoint him 😌
+            </p>
+            <button onclick="nextPage('final')">Continue</button>
+        </div>
+
+        <!-- FINAL QUESTION -->
+        <div id="final" class="hidden">
+            <h2>Do you wanna be my Valentine? 💘</h2>
+            <button onclick="nextPage('end')">Yes</button>
+            <button onclick="nextPage('end')">Yes hhhh</button>
+        </div>
+
+        <!-- END PAGE -->
+        <div id="end" class="hidden">
+            <h1>Happy Valentine’s Day 💖</h1>
+            <div class="hearts">❤️❤️❤️</div>
+            <p class="message">I love you forever 😘</p>
+            <button onclick="restart()">Start again</button>
+        </div>
+
+    </div>
+
+    <script>
+        let musicStarted = false;
+
+        function nextPage(pageId) {
+            // Start music on first click
+            if (!musicStarted) {
+                const music = document.getElementById("bgMusic");
+                music.play().catch(() => {});
+                musicStarted = true;
+            }
+
+            // Hide all pages
+            const pages = document.querySelectorAll('.container > div');
+            pages.forEach(p => p.classList.add('hidden'));
+
+            // Show selected page
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+
+        function restart() {
+            nextPage('page1');
+        }
+    </script>
+
+</body>
+</html>
